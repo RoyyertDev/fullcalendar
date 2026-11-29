@@ -28,24 +28,35 @@ In `angular.json`, under `build.options.styles`:
 
 ### 3. Copy the files of your flavor
 
-Copy the files of the flavor you chose into your components alias:
+Copy `registry/<flavor>/event-calendar/` into your components alias, next to `button` and `tabs`:
 
 ```
 src/app/shared/components/event-calendar/
-├── event-calendar.component.ts          <z-event-calendar>: toolbar + views
-├── event-calendar-toolbar.component.ts  title, prev/next/today and the view switcher (z-button, z-tabs)
-├── event-calendar-views.component.ts    <full-calendar> with the flavor's class hooks
-├── event-calendar-icons.ts              lucide icons through @ng-icons
-└── index.ts
+├── event-calendar.component.ts           <z-event-calendar>: toolbar + views
+├── event-calendar.variants.ts            container classes (borders, rounding, height)
+├── event-calendar.controller.ts          CalendarController → Angular signals
+├── event-calendar.icons.ts               lucide icons and their classes
+├── event-calendar.imports.ts
+├── index.ts
+├── toolbar/
+│   ├── event-calendar-toolbar.component.ts        layout of the toolbar
+│   ├── event-calendar-navigation.component.ts     today, prev and next
+│   ├── event-calendar-view-switcher.component.ts  tabs of the views
+│   └── event-calendar-toolbar.variants.ts
+└── views/
+    ├── event-calendar-views.component.ts  <full-calendar> with the flavor's classes
+    └── event-calendar-views.classes.ts    the flavor: classes per theme hook
 ```
+
+The flavors share every file except the classes: switching flavor means replacing `event-calendar-views.classes.ts` and the variants.
 
 ### 4. Use it
 
 ```ts
-import { ZardEventCalendarComponent } from '@/shared/components/event-calendar';
+import { ZardEventCalendarImports } from '@/shared/components/event-calendar';
 
 @Component({
-  imports: [ZardEventCalendarComponent],
+  imports: [ZardEventCalendarImports],
   template: `
     <z-event-calendar
       [zAvailableViews]="['dayGridMonth', 'timeGridWeek', 'timeGridDay', 'listWeek']"
@@ -58,9 +69,13 @@ import { ZardEventCalendarComponent } from '@/shared/components/event-calendar';
 export class AgendaPage {}
 ```
 
-- `zOptions` takes any FullCalendar option except `headerToolbar` and `footerToolbar`, which the Zard toolbar replaces.
-- `zAvailableViews` sets the tabs of the view switcher.
-- `zAddText` and `(zAdd)` show an add button in the toolbar.
+| Input / output | Description |
+| --- | --- |
+| `zOptions` | Any FullCalendar option except `headerToolbar` and `footerToolbar`, which the Zard toolbar replaces. |
+| `zAvailableViews` | The tabs of the view switcher. The first one is the initial view. |
+| `zAddText`, `zAddHint` | Show an add button in the toolbar, with its accessible label. |
+| `(zAdd)` | Emits when the add button is clicked. |
+| `class` | Extra classes for the container. |
 
 ## Zard CLI
 
@@ -68,4 +83,4 @@ The Zard CLI reads a single `registryUrl` today, so it cannot install from a sec
 
 ## Status
 
-Work in progress. The `breezy` flavor comes first; the other flavors follow the same files with their own class hooks.
+Work in progress. The `breezy` flavor comes first; the other flavors follow the same files with their own classes.
