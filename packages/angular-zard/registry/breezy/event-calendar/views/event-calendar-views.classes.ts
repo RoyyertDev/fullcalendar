@@ -264,7 +264,7 @@ export function withViewClasses(userViews: CalendarOptions['views'] = {}): Calen
       dayCellClass: dayCellBorderColorClass,
       dayCellBottomClass: shortDayCellBottomClass,
       backgroundEventInnerClass: 'flex flex-row justify-end',
-      ...userViews.dayGrid,
+      ...userViews['dayGrid'],
     },
     multiMonth: {
       ...dayRowClasses,
@@ -273,7 +273,7 @@ export function withViewClasses(userViews: CalendarOptions['views'] = {}): Calen
       dayCellClass: dayCellBorderColorClass,
       dayCellBottomClass: shortDayCellBottomClass,
       tableBodyClass: info => mergeClasses(info.multiMonthColumns > 1 && 'border rounded-md shadow-xs overflow-hidden'),
-      ...userViews.multiMonth,
+      ...userViews['multiMonth'],
     },
     timeGrid: {
       ...dayRowClasses,
@@ -310,7 +310,7 @@ export function withViewClasses(userViews: CalendarOptions['views'] = {}): Calen
         ),
       slotHeaderDividerClass: 'border-e',
 
-      ...userViews.timeGrid,
+      ...userViews['timeGrid'],
     },
     list: {
       /* List-View > List-Item Event */
@@ -333,7 +333,7 @@ export function withViewClasses(userViews: CalendarOptions['views'] = {}): Calen
       noEventsClass: 'grow flex flex-col items-center justify-center',
       noEventsInnerClass: 'py-15 text-muted-foreground',
 
-      ...userViews.list,
+      ...userViews['list'],
     },
   };
 }
